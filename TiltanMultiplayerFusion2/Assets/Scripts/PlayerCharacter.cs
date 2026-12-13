@@ -42,8 +42,8 @@ public class PlayerCharacter : NetworkBehaviour
     [Rpc]
     public void RPCTakeDamage(int damage)
     {
-        //We should add here validation! 
-        //   Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
+        //We should add here validation!
+        //Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
         TakeDamage(damage);
     }
     public void TakeDamage(int damage)
@@ -111,8 +111,14 @@ public class PlayerCharacter : NetworkBehaviour
                     projectileSpawnPoint.position, projectileSpawnPoint.rotation);
         }
     }
-    
-    
+
+    public override void Spawned()
+    {
+        base.Spawned();
+        HP = MaxHP;
+    }
+
+
     [ContextMenu("ReleaseStateAuthorirty")]
     public void ReleaseStateAuthority()
     {

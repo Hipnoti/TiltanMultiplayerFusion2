@@ -21,26 +21,43 @@ public class Projectile : NetworkBehaviour
         if(lifetime <= 0)
             Runner.Despawn(Object);
     }
-    
+
     private void OnTriggerEnter(Collider collider)
     {
-        if(collider.gameObject.CompareTag(PlayerCharacter.PLAYER_TAG))
+        if (collider.gameObject.CompareTag(PlayerCharacter.PLAYER_TAG))
         {
-            PlayerCharacter player = collider.gameObject.GetComponent<PlayerCharacter>();
-          //  Instantiate(player.hitEffectPrefab, player.transform.position, Quaternion.identity);
-           graphics.SetActive(false);
-            if (HasStateAuthority)
-            {
-                if (!player.HasStateAuthority)
-                {
-                    player.RPCTakeDamage(10);
-                    //Runner.Despawn(Object);
-                    DeSpawnAfterTime(1);
-                }
-            }
+            PlayerCharacter player = collider.gameObject.GetComponent<PlayerCharacter>(); 
+            Instantiate(player.hitEffectPrefab, player.transform.position, Quaternion.identity);
+
+            graphics.SetActive(false);
             
+            if (Object.HasStateAuthority && !player.HasStateAuthority)
+            {
+                player.RPCTakeDamage(10);
+                DeSpawnAfterTime(1);
+            }
         }
     }
+
+    // private void OnTriggerEnter(Collider collider)
+    // {
+    //     if(collider.gameObject.CompareTag(PlayerCharacter.PLAYER_TAG))
+    //     {
+    //         PlayerCharacter player = collider.gameObject.GetComponent<PlayerCharacter>();
+    //       //  Instantiate(player.hitEffectPrefab, player.transform.position, Quaternion.identity);
+    //        graphics.SetActive(false);
+    //         if (HasStateAuthority)
+    //         {
+    //             if (!player.HasStateAuthority)
+    //             {
+    //                 player.RPCTakeDamage(10);
+    //                 //Runner.Despawn(Object);
+    //                 DeSpawnAfterTime(1);
+    //             }
+    //         }
+    //         
+    //     }
+    // }
 
     private async void  DeSpawnAfterTime(float time)
     {
