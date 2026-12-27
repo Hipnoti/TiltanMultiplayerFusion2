@@ -163,8 +163,8 @@ public class LobbyManager : MonoBehaviour, INetworkRunnerCallbacks
     {
         if(networkRunnerInstance.IsSharedModeMasterClient)
         {
-            networkRunnerInstance.SessionInfo.IsVisible = false;
-            networkRunnerInstance.SessionInfo.IsOpen = false;
+            // networkRunnerInstance.SessionInfo.IsVisible = false;
+             networkRunnerInstance.SessionInfo.IsOpen = false;
             networkRunnerInstance.LoadScene(GAME_SCENE_NAME);
         }
     }
@@ -228,7 +228,7 @@ public class LobbyManager : MonoBehaviour, INetworkRunnerCallbacks
     {
         Debug.Log("ShutDown call because " + shutdownReason);
         RefreshRoomUI();
-       // SpawnNewRunner();
+        SpawnNewRunner();
     }
 
     public void OnDisconnectedFromServer(NetworkRunner runner, NetDisconnectReason reason)

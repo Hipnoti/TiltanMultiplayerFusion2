@@ -102,6 +102,12 @@ public class PlayerCharacter : NetworkBehaviour
         }
      }
 
+    public override void Spawned()
+    {
+        base.Spawned();
+        HP = MaxHP;
+    }
+
     void SpawnProjectile()
     {
         if (Object.HasStateAuthority)
